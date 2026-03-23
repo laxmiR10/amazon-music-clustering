@@ -1,0 +1,90 @@
+=================================================================
+  AMAZON MUSIC CLUSTERING — SUMMARY REPORT
+  Generated: 2026-03-22 22:55
+=================================================================
+
+PROJECT OVERVIEW
+----------------------------------------
+Goal    : Group songs by audio similarity (unsupervised ML)
+Method  : K-Means (primary) + DBSCAN + Hierarchical
+Dataset : 95,837 songs  |  10 audio features
+
+MODEL PERFORMANCE
+----------------------------------------
+Optimal k (clusters) : 3
+Silhouette Score     : 0.2423  (higher = better, max=1.0)
+Davies-Bouldin Index : 1.5702  (lower = better)
+
+CLUSTER PROFILES
+----------------------------------------
+
+  Cluster 0 — 🎉 Party / High Energy
+  Songs        : 12,513
+  Danceability : 0.664
+  Energy       : 0.467
+  Valence      : 0.584
+  Tempo        : 100.4 BPM
+  Acousticness : 0.586
+  Loudness     : -13.36 dB
+  Speechiness  : 0.830
+  Top tracks   :
+    • N/A — N/A
+    • N/A — N/A
+    • N/A — N/A
+    • N/A — N/A
+    • N/A — N/A
+
+  Cluster 1 — 😌 Chill / Acoustic
+  Songs        : 30,807
+  Danceability : 0.486
+  Energy       : 0.311
+  Valence      : 0.413
+  Tempo        : 111.9 BPM
+  Acousticness : 0.749
+  Loudness     : -13.21 dB
+  Speechiness  : 0.060
+  Top tracks   :
+    • N/A — N/A
+    • N/A — N/A
+    • N/A — N/A
+    • N/A — N/A
+    • N/A — N/A
+
+  Cluster 2 — 🎤 Vocal / Speech-Heavy
+  Songs        : 52,517
+  Danceability : 0.627
+  Energy       : 0.694
+  Valence      : 0.666
+  Tempo        : 124.9 BPM
+  Acousticness : 0.259
+  Loudness     : -7.61 dB
+  Speechiness  : 0.075
+  Top tracks   :
+    • N/A — N/A
+    • N/A — N/A
+    • N/A — N/A
+    • N/A — N/A
+    • N/A — N/A
+
+=================================================================
+FEATURE IMPORTANCE NOTES
+----------------------------------------
+• Danceability + energy are the strongest cluster separators.
+• Acousticness inversely correlates with energy.
+• Speechiness distinguishes vocal-heavy / rap clusters.
+• Tempo alone is a weak separator; combined features work better.
+
+BUSINESS RECOMMENDATIONS
+----------------------------------------
+• Use K-Means clusters directly as playlist buckets.
+• DBSCAN noise points = unique/experimental tracks — curate separately.
+• Filter by mood_label for mood-based recommendation engines.
+• Retrain monthly as new music is added to the catalogue.
+
+OUTPUT FILES
+----------------------------------------
+• outputs/final_clustered_songs.csv     — full dataset + labels
+• outputs/eda/                          — EDA plots
+• outputs/clustering/                   — elbow, silhouette, dendrogram
+• outputs/visualization/                — PCA, t-SNE, heatmap, radar
+=================================================================
